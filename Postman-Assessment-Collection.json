@@ -1,0 +1,110 @@
+{
+  "info": {
+    "name": "NodeJS Assessment",
+    "_postman_id": "assessment-collection",
+    "description": "Endpoints for upload, search, aggregate, schedule",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Upload CSV",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "src": ""
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/upload",
+          "protocol": "http",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "upload"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get policies by user",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/policies/user/{username}",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "policies",
+            "user",
+            "{username}"
+          ],
+          "variable": [
+            {
+              "key": "username",
+              "value": "John"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Aggregate policies by user",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "http://localhost:5000/api/policies/aggregate/by-user",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "policies",
+            "aggregate",
+            "by-user"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Schedule message",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{ \\\"message\\\": \\\"Hello\\\", \\\"day\\\": \\\"1\\\", \\\"time\\\": \\\"14:30\\\" }"
+        },
+        "url": {
+          "raw": "http://localhost:5000/api/schedule-message",
+          "host": [
+            "localhost"
+          ],
+          "port": "5000",
+          "path": [
+            "api",
+            "schedule-message"
+          ]
+        }
+      }
+    }
+  ]
+}
